@@ -6,8 +6,8 @@
     <title>Gestión de Recintos y Hospedaje - OCV Monterrey</title>
     <style>
         :root {
-            --primary: #FB8C00;       /* Naranja OCV corporativo */
-            --primary-dark: #E65100;  /* Naranja oscuro para hover */
+            --primary: #FB8C00;
+            --primary-dark: #E65100;
             --text: #2C3E50;
             --muted: #7F8C8D;
             --bg: #F4F6F9;
@@ -18,7 +18,7 @@
         }
 
         *, *::before, *::after { box-sizing: border-box; }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: var(--bg);
@@ -27,7 +27,6 @@
             padding: 20px;
         }
 
-        /* --- BARRA DE PROGRESO SUPERIOR --- */
         #progress-bar-container {
             position: fixed;
             top: 0;
@@ -44,7 +43,6 @@
             transition: width 0.4s ease;
         }
 
-        /* --- SPLASH SCREEN ANIMADO --- */
         #splash-screen {
             position: fixed;
             top: 0;
@@ -86,7 +84,6 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* --- CONTENEDOR PRINCIPAL --- */
         .container {
             max-width: 820px;
             margin: 15px auto 0;
@@ -154,7 +151,6 @@
             border-color: var(--ok);
         }
 
-        /* Checkboxes múltiples modernos */
         .checkbox-group {
             display: flex;
             flex-direction: column;
@@ -182,6 +178,7 @@
             width: 18px;
             height: 18px;
             margin-top: 1px;
+            flex-shrink: 0;
             accent-color: var(--primary);
             cursor: pointer;
         }
@@ -210,18 +207,6 @@
         .status.error { color: var(--error); }
 
         .hp { position: absolute; left: -9999px; }
-        
-        .seccion-dinamica {
-            display: none;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        .seccion-dinamica.visible {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
 
         .sala-card {
             background: #FFFFFF;
@@ -243,7 +228,6 @@
 
     <div id="progress-bar-container"><div id="progress-bar"></div></div>
 
-    <!-- SPLASH SCREEN -->
     <div id="splash-screen">
         <img src="logotipo-ocv-monterrey.svg" alt="OCV Monterrey" class="splash-logo">
         <div class="splash-loader"></div>
@@ -289,92 +273,82 @@
                 </div>
             </fieldset>
 
-            <!-- SECCIÓN 1: HOSPEDAJE (Para 3500 o más foráneos) -->
-            <div id="bloqueHospedajeCompleto" class="seccion-dinamica">
-                <div id="secciones"></div>
-            </div>
+            <div id="secciones"></div>
 
-            <!-- SECCIÓN 2: DETALLES DEL RECINTO (Para menos de 3500 foráneos) -->
-            <div id="bloqueFormularioAlternativo" class="seccion-dinamica">
-                <fieldset>
-                    <legend>Detalles del Recinto</legend>
-                    <div class="row">
-                        <div class="form-group">
-                            <label for="numeroSalasSelect">Número de salas / espacios</label>
-                            <select id="numeroSalasSelect" name="numeroSalasSelect">
-                                <option value="">Seleccione...</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="mas">Más de 5</option>
-                                <option value="no_aplica">No aplica</option>
-                            </select>
-                        </div>
-                        <div class="form-group" id="grupoSalasManual" style="display: none;">
-                            <label for="numeroSalasManual">Especifique número de salas</label>
-                            <input type="number" id="numeroSalasManual" name="numeroSalasManual" min="6" inputmode="numeric" placeholder="Ej. 8">
-                        </div>
-                    </div>
-
-                    <!-- Contenedor dinámico de las tarjetas de salas -->
-                    <div id="contenedorSalasDinamicas" style="margin-top: 15px;"></div>
-                </fieldset>
-            </div>
-
-            <!-- BENEFICIOS Y NECESIDADES -->
-            <div id="bloqueComun" class="seccion-dinamica">
-                <fieldset>
-                    <legend>Beneficios Eventos a Hoteles</legend>
-                    <p class="hint">Seleccione los beneficios promocionales que su evento puede ofrecer para aumentar su visibilidad, fortalecer su marca y promover sus servicios entre los participantes y asistentes del evento.</p>
-                    
-                    <div class="checkbox-group">
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Información de hoteles sedes en convocatoria">
-                            <span>Información de los hoteles sedes en la convocatoria del evento en la sección de hospedaje.</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Promoción de hotel sede en redes y emailing">
-                            <span>Promoción del hotel sede en publicaciones específicas de hospedaje en emailing y redes sociales del evento.</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Creación de contenido para redes sociales">
-                            <span>Creación de contenido del hotel sede para redes sociales.</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Sección especial en guía del atleta">
-                            <span>Sección especial en la guía del atleta.</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Logo en vallas en registro y evento">
-                            <span>Logo en vallas en registro y evento.</span>
-                        </label>
-                        <label class="checkbox-label">
-                            <input type="checkbox" name="beneficiosHotel" value="Otros" id="checkOtroBeneficio">
-                            <span>Otros (especificar)</span>
-                        </label>
-                    </div>
-
-                    <div class="form-group" id="grupoOtroBeneficio" style="display: none; margin-top: 15px;">
-                        <label for="otroBeneficio">Especifique el beneficio (Otros):</label>
-                        <input type="text" id="otroBeneficio" name="otroBeneficio" placeholder="Escriba los detalles...">
-                    </div>
-                </fieldset>
-
-                <fieldset>
-                    <legend>Necesidades Especiales (opcional)</legend>
+            <fieldset>
+                <legend>Detalles del Recinto</legend>
+                <p class="hint">Si requiere salas o espacios, seleccione la opción correspondiente. De lo contrario, seleccione “No aplica”.</p>
+                <div class="row">
                     <div class="form-group">
-                        <label for="necesidadesEspeciales">Indique si requiere algún servicio especial</label>
-                        <textarea id="necesidadesEspeciales" name="necesidadesEspeciales" rows="3" placeholder="Detalles adicionales..."></textarea>
+                        <label for="numeroSalasSelect">Número de salas / espacios</label>
+                        <select id="numeroSalasSelect" name="numeroSalasSelect" required>
+                            <option value="">Seleccione...</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="mas">Más de 5</option>
+                            <option value="no_aplica">No aplica</option>
+                        </select>
                     </div>
-                </fieldset>
+                    <div class="form-group" id="grupoSalasManual" style="display: none;">
+                        <label for="numeroSalasManual">Especifique número de salas</label>
+                        <input type="number" id="numeroSalasManual" name="numeroSalasManual" min="6" inputmode="numeric" placeholder="Ej. 8">
+                    </div>
+                </div>
 
-                <input class="hp" type="text" name="sitioWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div id="contenedorSalasDinamicas" style="margin-top: 15px;"></div>
+            </fieldset>
 
-                <button type="submit" class="btn-submit" id="btnEnviar">Enviar solicitud</button>
-            </div>
+            <fieldset>
+                <legend>Beneficios Eventos a Hoteles</legend>
+                <p class="hint">Seleccione los beneficios promocionales que su hotel puede ofrecer para aumentar su visibilidad, fortalecer su marca y promover sus servicios entre los participantes y asistentes del evento.</p>
 
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Información de hoteles sedes en convocatoria">
+                        <span>Información de los hoteles sedes en la convocatoria del evento en la sección de hospedaje.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Promoción de hotel sede en redes y emailing">
+                        <span>Promoción del hotel sede en publicaciones específicas de hospedaje en emailing y redes sociales del evento.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Creación de contenido para redes sociales">
+                        <span>Creación de contenido del hotel sede para redes sociales.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Sección especial en guía del atleta">
+                        <span>Sección especial en la guía del atleta.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Logo en vallas en registro y evento">
+                        <span>Logo en vallas en registro y evento.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="beneficiosHotel" value="Otros" id="checkOtroBeneficio">
+                        <span>Otros (especificar)</span>
+                    </label>
+                </div>
+
+                <div class="form-group" id="grupoOtroBeneficio" style="display: none; margin-top: 15px;">
+                    <label for="otroBeneficio">Especifique el beneficio (Otros):</label>
+                    <input type="text" id="otroBeneficio" name="otroBeneficio" placeholder="Escriba los detalles...">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Necesidades Especiales (opcional)</legend>
+                <div class="form-group">
+                    <label for="necesidadesEspeciales">Indique si requiere algún servicio especial</label>
+                    <textarea id="necesidadesEspeciales" name="necesidadesEspeciales" rows="3" placeholder="Detalles adicionales..."></textarea>
+                </div>
+            </fieldset>
+
+            <input class="hp" type="text" name="sitioWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button type="submit" class="btn-submit" id="btnEnviar">Enviar solicitud</button>
             <div id="estado" class="status" role="status" aria-live="polite"></div>
         </form>
     </div>
@@ -387,30 +361,27 @@
             }, 300);
         });
 
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwVXcPJm00gCF4l2emHcIu1tCfDJsEAOHlK5fH9f7me1DzL2y366x4z9GYsLDbsL12OQ/exec";
+        const APPS_SCRIPT_URL = "TU_URL_DE_APPS_SCRIPT_AQUI";
 
-        const TIPOS = ["3 estrellas", "4 estrellas", "5 estrellas", "Gran Turismo"];
-        const ZONAS = ["Monterrey Centro", "San Pedro", "Santiago", "Otro"];
+        const TIPOS = ["3 estrellas", "4 estrellas", "5 estrellas", "Business Class", "Gran Turismo"];
+        const ZONAS = ["Monterrey Centro", "San Pedro", "Santiago", "Zona Tec", "Otro"];
         const FORMATOS_RECINTO = ["Escuela", "Herradura", "Expo", "Auditorio", "Imperial", "Banquete", "Cóctel", "Estructura"];
 
         const SECCIONES = [
             {
                 prefijo: "talento",
                 titulo: "Hospedaje por Bloqueo Cerrado - Talento",
-                descripcion: "Este apartado es para el hospedaje de Directivos, Gerencia, Talentos o ejecutivos. (Será pagado directamente por el comité organizador del evento).",
-                tarifaEjemplo: "3,500.00"
+                descripcion: "Este apartado es para el hospedaje de Directivos, Gerencia, Talentos o ejecutivos. (Será pagado directamente por el comité organizador del evento)."
             },
             {
                 prefijo: "staff",
                 titulo: "Hospedaje por Bloqueo Cerrado - Staff",
-                descripcion: "Compártanos la información de las habitaciones que serán reservadas directamente por el organizador.",
-                tarifaEjemplo: "2,500.00"
+                descripcion: "Compártanos la información de las habitaciones que serán reservadas directamente por el organizador."
             },
             {
                 prefijo: "promo",
                 titulo: "Hospedaje para Participantes - Con Código Promocional",
-                descripcion: "Estas habitaciones serían ofrecidas al público en general de su evento.",
-                tarifaEjemplo: "6,000.00"
+                descripcion: "Estas habitaciones serían ofrecidas al público en general de su evento."
             }
         ];
 
@@ -422,9 +393,15 @@
         const campo = (id, etiqueta, control) =>
             `<div class="form-group"><label for="${id}">${etiqueta}</label>${control}</div>`;
 
-        function renderSeccion({ prefijo: p, titulo, descripcion, tarifaEjemplo }) {
+        function renderSeccion({ prefijo: p, titulo, descripcion }) {
             const opcionesTipos = TIPOS.map(t => `<option value="${t}">${t}</option>`).join("");
-            const opcionesZonas = ZONAS.map(z => `<option value="${z}">${z}</option>`).join("");
+            const opcionesZonas = ZONAS.map((z, idx) => `
+                <label class="checkbox-label">
+                    <input type="checkbox" name="${p}Zona" id="${p}Zona_${idx}" value="${z}" ${z === "Otro" ? `onchange="toggleOtraZonaCheckbox('${p}', this)"` : ""}>
+                    <span>${z}</span>
+                </label>
+            `).join("");
+
             return `
             <fieldset>
                 <legend>${titulo}</legend>
@@ -432,14 +409,14 @@
                 <div class="row">
                     ${campo(p + "Tipo", "Tipo de hospedaje",
                         `<select id="${p}Tipo" name="${p}Tipo"><option value="">Seleccione...</option>${opcionesTipos}</select>`)}
-                    ${campo(p + "Tarifa", "Tarifa ideal ($)",
-                        `<input type="text" id="${p}Tarifa" name="${p}Tarifa" inputmode="decimal" placeholder="Ej. ${tarifaEjemplo}">`)}
-                </div>
-                <div class="row">
                     ${campo(p + "Habitaciones", "Cantidad de habitaciones",
                         `<input type="number" id="${p}Habitaciones" name="${p}Habitaciones" min="0" inputmode="numeric">`)}
-                    ${campo(p + "Zona", "Zona",
-                        `<select id="${p}Zona" name="${p}Zona"><option value="">Seleccione...</option>${opcionesZonas}</select>`)}
+                </div>
+                <div class="form-group">
+                    <label>Zona (opción múltiple)</label>
+                    <div class="checkbox-group" id="${p}GrupoZonas">
+                        ${opcionesZonas}
+                    </div>
                 </div>
                 <div class="form-group" id="${p}GrupoOtraZona" style="display: none;">
                     ${campo(p + "OtraZona", "Especifique otra zona",
@@ -457,7 +434,19 @@
 
         $("secciones").innerHTML = SECCIONES.map(renderSeccion).join("");
 
-        // Barra de progreso interactiva
+        function toggleOtraZonaCheckbox(prefijo, checkbox) {
+            const grupoOtra = $(prefijo + "GrupoOtraZona");
+            const inputOtra = $(prefijo + "OtraZona");
+            if (checkbox.checked) {
+                grupoOtra.style.display = "block";
+                inputOtra.required = true;
+            } else {
+                grupoOtra.style.display = "none";
+                inputOtra.required = false;
+                inputOtra.value = "";
+            }
+        }
+
         const inputsRequeridos = form.querySelectorAll("input[required], select[required]");
         function actualizarProgreso() {
             let completados = 0;
@@ -469,30 +458,12 @@
                     inp.classList.remove("valid-field");
                 }
             });
-            const porcentaje = (completados / inputsRequeridos.length) * 100;
+            const porcentaje = inputsRequeridos.length > 0 ? (completados / inputsRequeridos.length) * 100 : 0;
             $("progress-bar").style.width = Math.min(porcentaje, 100) + "%";
         }
         form.addEventListener("input", actualizarProgreso);
         form.addEventListener("change", actualizarProgreso);
 
-        SECCIONES.forEach(({ prefijo: p }) => {
-            const selectZona = $(p + "Zona");
-            const grupoOtra = $(p + "GrupoOtraZona");
-            const inputOtra = $(p + "OtraZona");
-
-            selectZona.addEventListener("change", function() {
-                if (this.value === "Otro") {
-                    grupoOtra.style.display = "block";
-                    inputOtra.required = true;
-                } else {
-                    grupoOtra.style.display = "none";
-                    inputOtra.required = false;
-                    inputOtra.value = "";
-                }
-            });
-        });
-
-        // Control de Beneficios (Otros)
         $("checkOtroBeneficio").addEventListener("change", function() {
             const grupoOtro = $("grupoOtroBeneficio");
             if (this.checked) {
@@ -505,7 +476,6 @@
             }
         });
 
-        // Lógica de Salas Dinámicas
         const selectSalas = $("numeroSalasSelect");
         const grupoManual = $("grupoSalasManual");
         const inputManual = $("numeroSalasManual");
@@ -514,7 +484,7 @@
         function generarCamposSalas(num) {
             contenedorSalas.innerHTML = "";
             const opcionesFormatos = FORMATOS_RECINTO.map(f => `<option value="${f}">${f}</option>`).join("");
-            
+
             for (let i = 1; i <= num; i++) {
                 const card = document.createElement("div");
                 card.className = "sala-card";
@@ -540,6 +510,7 @@
                 `;
                 contenedorSalas.appendChild(card);
             }
+            actualizarProgreso();
         }
 
         selectSalas.addEventListener("change", function() {
@@ -558,6 +529,7 @@
                     if (n > 0) generarCamposSalas(n);
                 }
             }
+            actualizarProgreso();
         });
 
         inputManual.addEventListener("input", function() {
@@ -569,34 +541,8 @@
             }
         });
 
-        // Lógica condicional según Asistentes Foráneos
-        const asistentesForaneosInput = $("asistentesForaneos");
-        const bloqueCompleto = $("bloqueHospedajeCompleto");
-        const bloqueAlternativo = $("bloqueFormularioAlternativo");
-        const bloqueComun = $("bloqueComun");
-
-        function evaluarAsistentesForaneos() {
-            const valor = parseInt(asistentesForaneosInput.value) || 0;
-            if (asistentesForaneosInput.value === "") {
-                bloqueCompleto.classList.remove("visible");
-                bloqueAlternativo.classList.remove("visible");
-                bloqueComun.classList.remove("visible");
-                return;
-            }
-
-            bloqueCompleto.classList.add("visible");
-            bloqueAlternativo.classList.add("visible");
-            bloqueComun.classList.add("visible");
-            selectSalas.required = true;
-            
-            actualizarProgreso();
-        }
-
-        asistentesForaneosInput.addEventListener("input", evaluarAsistentesForaneos);
-
         const hoy = new Date().toLocaleDateString("en-CA");
         const aFecha = iso => new Date(iso + "T12:00:00");
-
         const sumarDias = (iso, n) => {
             const d = aFecha(iso);
             d.setDate(d.getDate() + n);
@@ -605,7 +551,6 @@
         const noches = (ini, fin) => Math.round((aFecha(fin) - aFecha(ini)) / 864e5);
 
         const refrescos = [];
-
         const evIni = $("fechaEventoInicio");
         const evFin = $("fechaEventoFin");
         refrescos.push(() => {
@@ -620,7 +565,7 @@
             const aviso = $(p + "Noches");
 
             const actualizar = () => {
-                const activo = tipo.value !== "" && bloqueCompleto.classList.contains("visible");
+                const activo = tipo.value !== "";
                 [$(p + "Habitaciones"), ini, fin].forEach(el => { el.required = activo; });
                 ini.min = hoy;
                 fin.min = sumarDias(ini.value || hoy, 1);
@@ -637,12 +582,13 @@
         form.addEventListener("reset", () => setTimeout(() => {
             refrescos.forEach(f => f());
             $("grupoOtroBeneficio").style.display = "none";
-            bloqueCompleto.classList.remove("visible");
-            bloqueAlternativo.classList.remove("visible");
-            bloqueComun.classList.remove("visible");
+            $("otroBeneficio").required = false;
+            $("grupoSalasManual").style.display = "none";
+            inputManual.required = false;
             contenedorSalas.innerHTML = "";
             SECCIONES.forEach(({ prefijo: p }) => {
                 $(p + "GrupoOtraZona").style.display = "none";
+                $(p + "OtraZona").required = false;
             });
             actualizarProgreso();
         }));
@@ -676,23 +622,26 @@
 
             datos.fechaEvento = datos.fechaEventoInicio;
             SECCIONES.forEach(({ prefijo: p }) => {
-                const spinner = datos[p + "FechaInicio"];
+                const ini = datos[p + "FechaInicio"];
                 const fin = datos[p + "FechaFin"];
-                datos[p + "Noches"] = spinner && fin ? noches(spinner, fin) : "";
-                datos[p + "Fechas"] = spinner && fin ? `${spinner} a ${fin}` : "";
-                
-                if (datos[p + "Zona"] === "Otro" && datos[p + "OtraZona"]) {
-                    datos[p + "Zona"] = "Otro: " + datos[p + "OtraZona"];
+                datos[p + "Noches"] = ini && fin && fin > ini ? noches(ini, fin) : "";
+                datos[p + "Fechas"] = ini && fin ? `${ini} a ${fin}` : "";
+
+                const zonasMarcadas = formData.getAll(p + "Zona");
+                if (zonasMarcadas.includes("Otro") && datos[p + "OtraZona"]) {
+                    const idxOtro = zonasMarcadas.indexOf("Otro");
+                    zonasMarcadas[idxOtro] = "Otro: " + datos[p + "OtraZona"];
                 }
+                datos[p + "Zona"] = zonasMarcadas.length > 0 ? zonasMarcadas.join(", ") : "No especificada";
             });
 
             if (datos.numeroSalasSelect === "no_aplica") {
                 datos.numeroSalas = "No aplica";
                 datos.detalleRecintoSalas = "No se requieren salas / espacios.";
             } else {
-                const totalSalas = datos.numeroSalasSelect === "mas" ? (datos.numeroSalasManual || 0) : datos.numeroSalasSelect;
+                const totalSalas = datos.numeroSalasSelect === "mas" ? (parseInt(datos.numeroSalasManual) || 0) : (parseInt(datos.numeroSalasSelect) || 0);
                 datos.numeroSalas = totalSalas;
-                
+
                 let detalleSalasTexto = "";
                 for (let i = 1; i <= totalSalas; i++) {
                     const m = datos[`sala_${i}_metros`] || "0";
@@ -700,11 +649,11 @@
                     const a = datos[`sala_${i}_aforo`] || "0";
                     detalleSalasTexto += `Sala ${i}: ${m} m² | Formato: ${f} | Aforo: ${a} personas\n`;
                 }
-                datos.detalleRecintoSalas = detalleSalasTexto;
+                datos.detalleRecintoSalas = detalleSalasTexto || "No especificado";
             }
 
             btn.disabled = true;
-            mostrarEstado("Enviando información...", "");
+            mostrarEstado("Generando documento y enviando solicitud...", "");
 
             try {
                 await fetch(APPS_SCRIPT_URL, {
@@ -713,15 +662,7 @@
                     body: JSON.stringify(datos)
                 });
                 form.reset();
-                $("grupoOtroBeneficio").style.display = "none";
-                bloqueCompleto.classList.remove("visible");
-                bloqueAlternativo.classList.remove("visible");
-                bloqueComun.classList.remove("visible");
-                contenedorSalas.innerHTML = "";
-                SECCIONES.forEach(({ prefijo: p }) => {
-                    $(p + "GrupoOtraZona").style.display = "none";
-                });
-                mostrarEstado("¡Solicitud enviada con éxito! Se ha notificado a OCV.", "ok");
+                mostrarEstado("¡Solicitud enviada con éxito! Se ha enviado el archivo de Word por correo.", "ok");
             } catch (err) {
                 console.error("Error al enviar:", err);
                 mostrarEstado("No se pudo enviar el formulario. Revise su conexión e inténtelo de nuevo.", "error");
