@@ -271,6 +271,22 @@
                         <input type="number" id="asistentesForaneos" name="asistentesForaneos" min="0" inputmode="numeric" required placeholder="0">
                     </div>
                 </div>
+                <div class="form-group">
+                    <label for="recintoGeneral">Recintos</label>
+                    <select id="recintoGeneral" name="recintoGeneral" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Hotel">Hotel</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group" id="grupoRecintoHotel" style="display: none;">
+                    <label for="detalleRecintoHotel">Especifique en qué hotel</label>
+                    <input type="text" id="detalleRecintoHotel" name="detalleRecintoHotel" placeholder="Escriba el nombre del hotel...">
+                </div>
+                <div class="form-group" id="grupoRecintoOtro" style="display: none;">
+                    <label for="detalleRecintoOtro">Especifique si se hará en otro recinto</label>
+                    <input type="text" id="detalleRecintoOtro" name="detalleRecintoOtro" placeholder="Escriba el nombre del recinto...">
+                </div>
             </fieldset>
 
             <div id="secciones"></div>
@@ -434,6 +450,38 @@
 
         $("secciones").innerHTML = SECCIONES.map(renderSeccion).join("");
 
+        // Lógica de Recintos en Información General
+        const selectRecintoGeneral = $("recintoGeneral");
+        const grupoRecintoHotel = $("grupoRecintoHotel");
+        const inputRecintoHotel = $("detalleRecintoHotel");
+        const grupoRecintoOtro = $("grupoRecintoOtro");
+        const inputRecintoOtro = $("detalleRecintoOtro");
+
+        function actualizarCamposRecintoGeneral() {
+            const val = selectRecintoGeneral.value;
+            if (val === "Hotel") {
+                grupoRecintoHotel.style.display = "block";
+                inputRecintoHotel.required = true;
+                grupoRecintoOtro.style.display = "none";
+                inputRecintoOtro.required = false;
+                inputRecintoOtro.value = "";
+            } else if (val === "Otro") {
+                grupoRecintoOtro.style.display = "block";
+                inputRecintoOtro.required = true;
+                grupoRecintoHotel.style.display = "none";
+                inputRecintoHotel.required = false;
+                inputRecintoHotel.value = "";
+            } else {
+                grupoRecintoHotel.style.display = "none";
+                inputRecintoHotel.required = false;
+                inputRecintoHotel.value = "";
+                grupoRecintoOtro.style.display = "none";
+                inputRecintoOtro.required = false;
+                inputRecintoOtro.value = "";
+            }
+        }
+        selectRecintoGeneral.addEventListener("change", actualizarCamposRecintoGeneral);
+
         function toggleOtraZonaCheckbox(prefijo, checkbox) {
             const grupoOtra = $(prefijo + "GrupoOtraZona");
             const inputOtra = $(prefijo + "OtraZona");
@@ -581,6 +629,7 @@
 
         form.addEventListener("reset", () => setTimeout(() => {
             refrescos.forEach(f => f());
+            actualizarCamposRecintoGeneral();
             $("grupoOtroBeneficio").style.display = "none";
             $("otroBeneficio").required = false;
             $("grupoSalasManual").style.display = "none";
@@ -612,6 +661,14 @@
                 return mostrarEstado("Solicitud enviada.", "ok");
             }
             delete datos.sitioWeb;
+
+            if (datos.recintoGeneral === "Hotel") {
+                datos.recintoSeleccionado = "Hotel: " + (datos.detalleRecintoHotel || "No especificado");
+            } else if (datos.recintoGeneral === "Otro") {
+                datos.recintoSeleccionado = "Otro recinto: " + (datos.detalleRecintoOtro || "No especificado");
+            } else {
+                datos.recintoSeleccionado = "No especificado";
+            }
 
             const beneficiosSeleccionados = formData.getAll("beneficiosHotel");
             if (beneficiosSeleccionados.includes("Otros") && datos.otroBeneficio) {
